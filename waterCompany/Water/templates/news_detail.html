@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ paper.title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .news-container { max-width: 800px; margin-top: 50px; }
+        .news-title { font-weight: 800; font-size: 2.5rem; color: #212529; }
+        .news-summary { font-size: 1.25rem; color: #6c757d; border-left: 4px solid #0d6efd; padding-left: 15px; }
+        .news-content { line-height: 1.8; font-size: 1.1rem; }
+        .status-badge { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div class="container news-container bg-white p-5 shadow-sm rounded">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item active">News</li>
+            </ol>
+        </nav>
+
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="badge rounded-pill status-badge 
+                {% if paper.status == 'published' %}bg-success{% elif paper.status == 'draft' %}bg-warning text-dark{% else %}bg-secondary{% endif %}">
+                {{ paper.get_status_display }}
+            </span>
+            <small class="text-muted">Published: {{ paper.published_date|date:"M d, Y" }}</small>
+        </div>
+
+        <h1 class="news-title mb-4">{{ paper.title }}</h1>
+        <p class="text-muted mb-3">
+    Category:
+    <span class="badge bg-info text-dark"> {{ paper.list }} </span></p>
+
+        {% if paper.summary %}
+        <p class="news-summary mb-5 italic">{{ paper.summary }}</p>
+        {% endif %}
+
+        <hr class="my-5 opacity-25">
+
+        <div class="news-content">
+            {{ paper.detail|linebreaks }}
+        </div>
+
+        <footer class="mt-5 pt-4 border-top">
+            <p class="text-muted small">Last modified: {{ paper.modified_date|timesince }} ago</p>
+        </footer>
+    </div>
+
+
+</body>
+</html>
